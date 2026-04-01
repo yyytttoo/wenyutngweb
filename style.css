@@ -1,0 +1,232 @@
+/* --- 全局设置 --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Noto Sans SC', sans-serif;
+    /* 淡蓝色背景 */
+    background-color: #e0f7fa;
+    /* 粉色波点图案实现 */
+    background-image: radial-gradient(#ffb7b2 15%, transparent 16%),
+                      radial-gradient(#ffb7b2 15%, transparent 16%);
+    background-size: 30px 30px; /* 波点间距 */
+    background-position: 0 0, 15px 15px; /* 交错排列 */
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    color: #555;
+}
+
+/* --- 布局容器 --- */
+.container {
+    display: flex;
+    flex-direction: column; /* 默认手机纵向 */
+    gap: 30px;
+    max-width: 900px;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+}
+
+/* --- 卡片通用样式 (玻璃拟态) --- */
+.card {
+    background: rgba(255, 255, 255, 0.75); /* 半透明白色 */
+    backdrop-filter: blur(10px); /* 毛玻璃模糊效果 */
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 25px;
+    padding: 40px;
+    border: 2px solid #fff;
+    box-shadow: 0 10px 30px rgba(177, 219, 240, 0.4); /* 柔和阴影 */
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px); /* 悬停微微上浮 */
+}
+
+/* --- 萌宠角落装饰 --- */
+.corner-pet {
+    position: absolute;
+    font-size: 3rem; /* 动物大小 */
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.1));
+    z-index: 2;
+    animation: float 3s ease-in-out infinite;
+}
+
+.top-left { top: -10px; left: -10px; transform: rotate(-15deg); }
+.top-right { top: -10px; right: -10px; transform: rotate(15deg); }
+.bottom-left { bottom: -10px; left: -10px; transform: rotate(15deg); }
+.bottom-right { bottom: -10px; right: -10px; transform: rotate(-15deg); }
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(var(--r, 0deg)); }
+    50% { transform: translateY(-10px) rotate(var(--r, 0deg)); }
+}
+
+/* --- 个人信息区域 --- */
+.profile-card {
+    text-align: center;
+    flex: 1;
+}
+
+.avatar-container {
+    width: 120px;
+    height: 120px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    padding: 5px;
+    background: linear-gradient(45deg, #ff9a9e, #fecfef);
+}
+
+.avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 4px solid #fff;
+    object-fit: cover;
+}
+
+.name {
+    font-family: 'ZCOOL KuaiLe', cursive; /* 可爱字体 */
+    font-size: 2rem;
+    color: #ff8fa3;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px 0px #fff;
+}
+
+.bio {
+    color: #888;
+    margin-bottom: 25px;
+    font-size: 1.1rem;
+}
+
+/* --- 按钮样式 --- */
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+.btn {
+    text-decoration: none;
+    padding: 10px 20px;
+    background: #fff;
+    color: #ff8fa3;
+    border-radius: 20px;
+    font-weight: bold;
+    border: 2px solid #ffccd5;
+    transition: all 0.3s;
+}
+
+.btn:hover {
+    background: #ff8fa3;
+    color: #fff;
+    box-shadow: 0 5px 15px rgba(255, 143, 163, 0.4);
+}
+
+/* --- 详细内容区域 --- */
+.details-card {
+    flex: 1.5;
+}
+
+h2 {
+    font-family: 'ZCOOL KuaiLe', cursive;
+    color: #ff8fa3;
+    font-size: 1.5rem;
+    margin-bottom: 15px;
+    border-bottom: 2px dashed #ffccd5;
+    padding-bottom: 5px;
+    display: inline-block;
+}
+
+.skills-list {
+    list-style: none;
+}
+
+.skills-list li {
+    margin-bottom: 15px;
+}
+
+.skill-name {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+    color: #666;
+}
+
+.progress-bar {
+    width: 100%;
+    height: 10px;
+    background: #eee;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.progress {
+    height: 100%;
+    background: linear-gradient(90deg, #ff9a9e, #fecfef);
+    border-radius: 10px;
+    width: 0;
+    animation: loadProgress 1.5s ease-out forwards;
+}
+
+@keyframes loadProgress {
+    from { width: 0; }
+}
+
+/* --- 背景云朵装饰 --- */
+.cloud {
+    position: absolute;
+    background: #fff;
+    border-radius: 50px;
+    opacity: 0.6;
+    z-index: 0;
+}
+.cloud::after, .cloud::before {
+    content: '';
+    position: absolute;
+    background: inherit;
+    border-radius: 50%;
+}
+.cloud-1 { width: 100px; height: 40px; top: 10%; left: 10%; animation: moveCloud 20s linear infinite; }
+.cloud-1::after { width: 50px; height: 50px; top: -25px; left: 15px; }
+.cloud-2 { width: 120px; height: 50px; top: 20%; right: 15%; animation: moveCloud 25s linear infinite reverse; }
+.cloud-2::after { width: 60px; height: 60px; top: -30px; left: 20px; }
+
+@keyframes moveCloud {
+    from { transform: translateX(-100px); }
+    to { transform: translateX(100vw); }
+}
+
+/* --- 响应式设计 (PC端横向展示) --- */
+@media (min-width: 768px) {
+    .container {
+        flex-direction: row; /* 变为横向 */
+        align-items: stretch; /* 高度对齐 */
+    }
+    
+    .profile-card {
+        flex: 1; /* 左侧占1份 */
+    }
+    
+    .details-card {
+        flex: 2; /* 右侧占2份 */
+    }
+}
+
+/* --- 手机端微调 --- */
+@media (max-width: 767px) {
+    .card {
+        padding: 30px 20px;
+    }
+    .corner-pet {
+        font-size: 2.5rem;
+    }
+}
